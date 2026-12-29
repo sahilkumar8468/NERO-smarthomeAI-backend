@@ -1,0 +1,29 @@
+{
+  "name": "SmartHome AI Synthetic Residential Energy Dataset",
+  "is_synthetic": true,
+  "source": "Reproducibly generated synthetic physics-informed residential energy dataset (NumPy Generator, seed=42)",
+  "license": "MIT / Academic Educational Use",
+  "random_seed": 42,
+  "num_rows": 1500,
+  "missing_values_injected": 88,
+  "features": [
+    "room_temperature",
+    "outside_temperature",
+    "humidity",
+    "active_appliances",
+    "ac_usage_hours",
+    "fan_usage_hours",
+    "room_size_sqm",
+    "historical_consumption_kwh",
+    "hour_of_day"
+  ],
+  "clustering_features": [
+    "electricity_consumption_kwh",
+    "ac_usage_hours",
+    "active_appliances",
+    "room_temperature",
+    "daily_usage_hours"
+  ],
+  "target": "electricity_consumption_kwh",
+  "generated_at": "2026-12-28T19:10:56.315584+00:00"
+}

@@ -1,0 +1,307 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-28T19:11:00.751086+00:00",
+  "random_seed": 42,
+  "train_samples": 1200,
+  "test_samples": 300,
+  "dataset": {
+    "name": "SmartHome AI Synthetic Residential Energy Dataset",
+    "is_synthetic": true,
+    "source": "Reproducibly generated synthetic physics-informed residential energy dataset (NumPy Generator, seed=42)",
+    "missing_before_cleaning": 88,
+    "missing_after_cleaning": 0
+  },
+  "linear_regression": {
+    "mae": 1.4671,
+    "mse": 3.2014,
+    "rmse": 1.7893,
+    "r2": 0.8721
+  },
+  "random_forest": {
+    "mae": 1.0447,
+    "mse": 1.6326,
+    "rmse": 1.2778,
+    "r2": 0.9348
+  },
+  "best_model": "Random Forest Regressor",
+  "feature_importances": [
+    {
+      "feature": "historical_consumption_kwh",
+      "importance": 0.7382
+    },
+    {
+      "feature": "hour_of_day",
+      "importance": 0.1212
+    },
+    {
+      "feature": "ac_usage_hours",
+      "importance": 0.093
+    },
+    {
+      "feature": "outside_temperature",
+      "importance": 0.015
+    },
+    {
+      "feature": "active_appliances",
+      "importance": 0.0108
+    },
+    {
+      "feature": "room_temperature",
+      "importance": 0.0077
+    },
+    {
+      "feature": "humidity",
+      "importance": 0.0049
+    },
+    {
+      "feature": "room_size_sqm",
+      "importance": 0.0047
+    },
+    {
+      "feature": "fan_usage_hours",
+      "importance": 0.0046
+    }
+  ],
+  "actual_vs_predicted": [
+    {
+      "sample": 1,
+      "actual": 5.726,
+      "linear_regression": 8.416,
+      "random_forest": 8.108
+    },
+    {
+      "sample": 2,
+      "actual": 6.666,
+      "linear_regression": 7.101,
+      "random_forest": 7.662
+    },
+    {
+      "sample": 3,
+      "actual": 7.457,
+      "linear_regression": 7.956,
+      "random_forest": 8.188
+    },
+    {
+      "sample": 4,
+      "actual": 8.396,
+      "linear_regression": 7.233,
+      "random_forest": 8.779
+    },
+    {
+      "sample": 5,
+      "actual": 8.869,
+      "linear_regression": 8.976,
+      "random_forest": 9.595
+    },
+    {
+      "sample": 6,
+      "actual": 9.762,
+      "linear_regression": 10.329,
+      "random_forest": 11.159
+    },
+    {
+      "sample": 7,
+      "actual": 10.161,
+      "linear_regression": 8.764,
+      "random_forest": 10.34
+    },
+    {
+      "sample": 8,
+      "actual": 10.426,
+      "linear_regression": 12.787,
+      "random_forest": 9.871
+    },
+    {
+      "sample": 9,
+      "actual": 11.049,
+      "linear_regression": 10.154,
+      "random_forest": 10.146
+    },
+    {
+      "sample": 10,
+      "actual": 11.322,
+      "linear_regression": 11.955,
+      "random_forest": 10.236
+    },
+    {
+      "sample": 11,
+      "actual": 11.629,
+      "linear_regression": 10.225,
+      "random_forest": 11.418
+    },
+    {
+      "sample": 12,
+      "actual": 11.81,
+      "linear_regression": 12.911,
+      "random_forest": 11.589
+    },
+    {
+      "sample": 13,
+      "actual": 12.227,
+      "linear_regression": 13.484,
+      "random_forest": 13.048
+    },
+    {
+      "sample": 14,
+      "actual": 12.507,
+      "linear_regression": 9.958,
+      "random_forest": 13.49
+    },
+    {
+      "sample": 15,
+      "actual": 12.845,
+      "linear_regression": 11.487,
+      "random_forest": 10.914
+    },
+    {
+      "sample": 16,
+      "actual": 13.012,
+      "linear_regression": 15.783,
+      "random_forest": 13.116
+    },
+    {
+      "sample": 17,
+      "actual": 13.308,
+      "linear_regression": 12.438,
+      "random_forest": 15.453
+    },
+    {
+      "sample": 18,
+      "actual": 13.528,
+      "linear_regression": 13.999,
+      "random_forest": 12.605
+    },
+    {
+      "sample": 19,
+      "actual": 13.863,
+      "linear_regression": 11.666,
+      "random_forest": 13.307
+    },
+    {
+      "sample": 20,
+      "actual": 14.025,
+      "linear_regression": 13.345,
+      "random_forest": 14.688
+    },
+    {
+      "sample": 21,
+      "actual": 14.481,
+      "linear_regression": 13.934,
+      "random_forest": 16.491
+    },
+    {
+      "sample": 22,
+      "actual": 14.724,
+      "linear_regression": 14.346,
+      "random_forest": 16.26
+    },
+    {
+      "sample": 23,
+      "actual": 15.135,
+      "linear_regression": 17.777,
+      "random_forest": 14.843
+    },
+    {
+      "sample": 24,
+      "actual": 15.624,
+      "linear_regression": 17.185,
+      "random_forest": 15.81
+    },
+    {
+      "sample": 25,
+      "actual": 15.995,
+      "linear_regression": 14.376,
+      "random_forest": 18.743
+    },
+    {
+      "sample": 26,
+      "actual": 16.239,
+      "linear_regression": 14.481,
+      "random_forest": 15.672
+    },
+    {
+      "sample": 27,
+      "actual": 16.569,
+      "linear_regression": 18.791,
+      "random_forest": 16.809
+    },
+    {
+      "sample": 28,
+      "actual": 17.194,
+      "linear_regression": 21.803,
+      "random_forest": 16.512
+    },
+    {
+      "sample": 29,
+      "actual": 17.428,
+      "linear_regression": 16.634,
+      "random_forest": 19.868
+    },
+    {
+      "sample": 30,
+      "actual": 17.917,
+      "linear_regression": 19.731,
+      "random_forest": 17.542
+    },
+    {
+      "sample": 31,
+      "actual": 18.197,
+      "linear_regression": 19.276,
+      "random_forest": 17.393
+    },
+    {
+      "sample": 32,
+      "actual": 18.668,
+      "linear_regression": 22.057,
+      "random_forest": 19.73
+    },
+    {
+      "sample": 33,
+      "actual": 19.38,
+      "linear_regression": 20.962,
+      "random_forest": 18.812
+    },
+    {
+      "sample": 34,
+      "actual": 19.871,
+      "linear_regression": 16.285,
+      "random_forest": 19.628
+    },
+    {
+      "sample": 35,
+      "actual": 20.784,
+      "linear_regression": 21.176,
+      "random_forest": 21.609
+    },
+    {
+      "sample": 36,
+      "actual": 21.568,
+      "linear_regression": 19.189,
+      "random_forest": 19.914
+    },
+    {
+      "sample": 37,
+      "actual": 23.25,
+      "linear_regression": 20.038,
+      "random_forest": 23.203
+    },
+    {
+      "sample": 38,
+      "actual": 23.884,
+      "linear_regression": 22.268,
+      "random_forest": 22.93
+    },
+    {
+      "sample": 39,
+      "actual": 25.402,
+      "linear_regression": 25.385,
+      "random_forest": 27.244
+    },
+    {
+      "sample": 40,
+      "actual": 33.573,
+      "linear_regression": 31.996,
+      "random_forest": 32.293
+    }
+  ]
+}

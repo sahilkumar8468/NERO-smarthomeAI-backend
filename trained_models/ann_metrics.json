@@ -1,0 +1,550 @@
+{
+  "model_version": "1.0.0",
+  "backend": "Scikit-Learn MLPRegressor (Keras-Equivalent ReLU ANN)",
+  "trained_at": "2026-12-29T05:56:52.030089+00:00",
+  "epochs": 60,
+  "learning_rate": 0.005,
+  "loss_function": "Mean Squared Error (MSE)",
+  "optimizer": "Adam",
+  "architecture": [
+    {
+      "layer": "Input Layer",
+      "neurons": 9,
+      "activation": "None (Standardized Features)"
+    },
+    {
+      "layer": "Hidden Layer 1 (Dense)",
+      "neurons": 64,
+      "activation": "ReLU"
+    },
+    {
+      "layer": "Hidden Layer 2 (Dense)",
+      "neurons": 32,
+      "activation": "ReLU"
+    },
+    {
+      "layer": "Hidden Layer 3 (Dense)",
+      "neurons": 16,
+      "activation": "ReLU"
+    },
+    {
+      "layer": "Output Layer (Regression)",
+      "neurons": 1,
+      "activation": "Linear"
+    }
+  ],
+  "total_layers": 5,
+  "total_parameters": 3265,
+  "metrics": {
+    "mae": 1.0956,
+    "mse": 1.8984,
+    "rmse": 1.3778,
+    "r2": 0.9242
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 34.131,
+      "val_loss": 28.5865
+    },
+    {
+      "epoch": 2,
+      "train_loss": 9.5124,
+      "val_loss": 8.6019
+    },
+    {
+      "epoch": 3,
+      "train_loss": 6.7762,
+      "val_loss": 6.1244
+    },
+    {
+      "epoch": 4,
+      "train_loss": 5.4672,
+      "val_loss": 5.0148
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.3921,
+      "val_loss": 4.1248
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.7156,
+      "val_loss": 3.5557
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.2518,
+      "val_loss": 3.2149
+    },
+    {
+      "epoch": 8,
+      "train_loss": 2.8829,
+      "val_loss": 2.9422
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.2594,
+      "val_loss": 3.4399
+    },
+    {
+      "epoch": 10,
+      "train_loss": 2.4975,
+      "val_loss": 2.6588
+    },
+    {
+      "epoch": 11,
+      "train_loss": 2.3268,
+      "val_loss": 2.278
+    },
+    {
+      "epoch": 12,
+      "train_loss": 2.2254,
+      "val_loss": 2.1569
+    },
+    {
+      "epoch": 13,
+      "train_loss": 2.0509,
+      "val_loss": 2.0005
+    },
+    {
+      "epoch": 14,
+      "train_loss": 2.2124,
+      "val_loss": 2.0464
+    },
+    {
+      "epoch": 15,
+      "train_loss": 1.9635,
+      "val_loss": 2.0854
+    },
+    {
+      "epoch": 16,
+      "train_loss": 1.8012,
+      "val_loss": 1.8086
+    },
+    {
+      "epoch": 17,
+      "train_loss": 1.9873,
+      "val_loss": 2.0031
+    },
+    {
+      "epoch": 18,
+      "train_loss": 1.6379,
+      "val_loss": 1.7789
+    },
+    {
+      "epoch": 19,
+      "train_loss": 1.6176,
+      "val_loss": 1.832
+    },
+    {
+      "epoch": 20,
+      "train_loss": 1.5608,
+      "val_loss": 1.567
+    },
+    {
+      "epoch": 21,
+      "train_loss": 1.3869,
+      "val_loss": 1.4759
+    },
+    {
+      "epoch": 22,
+      "train_loss": 1.5375,
+      "val_loss": 1.5478
+    },
+    {
+      "epoch": 23,
+      "train_loss": 1.3353,
+      "val_loss": 1.5624
+    },
+    {
+      "epoch": 24,
+      "train_loss": 1.3563,
+      "val_loss": 1.5341
+    },
+    {
+      "epoch": 25,
+      "train_loss": 1.2241,
+      "val_loss": 1.3704
+    },
+    {
+      "epoch": 26,
+      "train_loss": 1.2825,
+      "val_loss": 1.4004
+    },
+    {
+      "epoch": 27,
+      "train_loss": 1.3167,
+      "val_loss": 1.3229
+    },
+    {
+      "epoch": 28,
+      "train_loss": 1.3181,
+      "val_loss": 1.385
+    },
+    {
+      "epoch": 29,
+      "train_loss": 1.1541,
+      "val_loss": 1.3654
+    },
+    {
+      "epoch": 30,
+      "train_loss": 1.0845,
+      "val_loss": 1.3365
+    },
+    {
+      "epoch": 31,
+      "train_loss": 1.0724,
+      "val_loss": 1.1829
+    },
+    {
+      "epoch": 32,
+      "train_loss": 1.1384,
+      "val_loss": 1.4773
+    },
+    {
+      "epoch": 33,
+      "train_loss": 1.0525,
+      "val_loss": 1.242
+    },
+    {
+      "epoch": 34,
+      "train_loss": 1.1221,
+      "val_loss": 1.4997
+    },
+    {
+      "epoch": 35,
+      "train_loss": 1.2349,
+      "val_loss": 1.2282
+    },
+    {
+      "epoch": 36,
+      "train_loss": 1.1458,
+      "val_loss": 1.2769
+    },
+    {
+      "epoch": 37,
+      "train_loss": 1.1716,
+      "val_loss": 1.2073
+    },
+    {
+      "epoch": 38,
+      "train_loss": 1.123,
+      "val_loss": 1.407
+    },
+    {
+      "epoch": 39,
+      "train_loss": 1.0094,
+      "val_loss": 1.34
+    },
+    {
+      "epoch": 40,
+      "train_loss": 1.074,
+      "val_loss": 1.2914
+    },
+    {
+      "epoch": 41,
+      "train_loss": 1.0689,
+      "val_loss": 1.4154
+    },
+    {
+      "epoch": 42,
+      "train_loss": 1.0173,
+      "val_loss": 1.3695
+    },
+    {
+      "epoch": 43,
+      "train_loss": 0.9632,
+      "val_loss": 1.2957
+    },
+    {
+      "epoch": 44,
+      "train_loss": 1.0218,
+      "val_loss": 1.3387
+    },
+    {
+      "epoch": 45,
+      "train_loss": 0.997,
+      "val_loss": 1.4701
+    },
+    {
+      "epoch": 46,
+      "train_loss": 0.9631,
+      "val_loss": 1.3979
+    },
+    {
+      "epoch": 47,
+      "train_loss": 0.9116,
+      "val_loss": 1.4005
+    },
+    {
+      "epoch": 48,
+      "train_loss": 1.2823,
+      "val_loss": 1.8845
+    },
+    {
+      "epoch": 49,
+      "train_loss": 0.9141,
+      "val_loss": 1.3524
+    },
+    {
+      "epoch": 50,
+      "train_loss": 1.0195,
+      "val_loss": 1.5837
+    },
+    {
+      "epoch": 51,
+      "train_loss": 1.0402,
+      "val_loss": 1.4926
+    },
+    {
+      "epoch": 52,
+      "train_loss": 0.8699,
+      "val_loss": 1.3978
+    },
+    {
+      "epoch": 53,
+      "train_loss": 1.0232,
+      "val_loss": 1.4371
+    },
+    {
+      "epoch": 54,
+      "train_loss": 0.9012,
+      "val_loss": 1.2618
+    },
+    {
+      "epoch": 55,
+      "train_loss": 0.9323,
+      "val_loss": 1.4921
+    },
+    {
+      "epoch": 56,
+      "train_loss": 0.8388,
+      "val_loss": 1.3975
+    },
+    {
+      "epoch": 57,
+      "train_loss": 0.8786,
+      "val_loss": 1.4643
+    },
+    {
+      "epoch": 58,
+      "train_loss": 0.8477,
+      "val_loss": 1.2983
+    },
+    {
+      "epoch": 59,
+      "train_loss": 1.1272,
+      "val_loss": 1.7909
+    },
+    {
+      "epoch": 60,
+      "train_loss": 1.0681,
+      "val_loss": 1.6586
+    }
+  ],
+  "actual_vs_predicted": [
+    {
+      "sample": 1,
+      "actual": 5.726,
+      "ann_predicted": 6.954
+    },
+    {
+      "sample": 2,
+      "actual": 6.666,
+      "ann_predicted": 9.022
+    },
+    {
+      "sample": 3,
+      "actual": 7.457,
+      "ann_predicted": 8.859
+    },
+    {
+      "sample": 4,
+      "actual": 8.396,
+      "ann_predicted": 8.669
+    },
+    {
+      "sample": 5,
+      "actual": 8.869,
+      "ann_predicted": 9.33
+    },
+    {
+      "sample": 6,
+      "actual": 9.762,
+      "ann_predicted": 11.97
+    },
+    {
+      "sample": 7,
+      "actual": 10.161,
+      "ann_predicted": 11.141
+    },
+    {
+      "sample": 8,
+      "actual": 10.426,
+      "ann_predicted": 10.752
+    },
+    {
+      "sample": 9,
+      "actual": 11.049,
+      "ann_predicted": 10.954
+    },
+    {
+      "sample": 10,
+      "actual": 11.322,
+      "ann_predicted": 11.636
+    },
+    {
+      "sample": 11,
+      "actual": 11.629,
+      "ann_predicted": 11.723
+    },
+    {
+      "sample": 12,
+      "actual": 11.81,
+      "ann_predicted": 12.371
+    },
+    {
+      "sample": 13,
+      "actual": 12.227,
+      "ann_predicted": 12.403
+    },
+    {
+      "sample": 14,
+      "actual": 12.507,
+      "ann_predicted": 12.177
+    },
+    {
+      "sample": 15,
+      "actual": 12.845,
+      "ann_predicted": 11.31
+    },
+    {
+      "sample": 16,
+      "actual": 13.012,
+      "ann_predicted": 15.0
+    },
+    {
+      "sample": 17,
+      "actual": 13.308,
+      "ann_predicted": 13.468
+    },
+    {
+      "sample": 18,
+      "actual": 13.528,
+      "ann_predicted": 13.345
+    },
+    {
+      "sample": 19,
+      "actual": 13.863,
+      "ann_predicted": 13.577
+    },
+    {
+      "sample": 20,
+      "actual": 14.025,
+      "ann_predicted": 15.413
+    },
+    {
+      "sample": 21,
+      "actual": 14.481,
+      "ann_predicted": 14.766
+    },
+    {
+      "sample": 22,
+      "actual": 14.724,
+      "ann_predicted": 14.761
+    },
+    {
+      "sample": 23,
+      "actual": 15.135,
+      "ann_predicted": 15.207
+    },
+    {
+      "sample": 24,
+      "actual": 15.624,
+      "ann_predicted": 16.87
+    },
+    {
+      "sample": 25,
+      "actual": 15.995,
+      "ann_predicted": 14.719
+    },
+    {
+      "sample": 26,
+      "actual": 16.239,
+      "ann_predicted": 15.447
+    },
+    {
+      "sample": 27,
+      "actual": 16.569,
+      "ann_predicted": 17.248
+    },
+    {
+      "sample": 28,
+      "actual": 17.194,
+      "ann_predicted": 19.729
+    },
+    {
+      "sample": 29,
+      "actual": 17.428,
+      "ann_predicted": 17.273
+    },
+    {
+      "sample": 30,
+      "actual": 17.917,
+      "ann_predicted": 17.618
+    },
+    {
+      "sample": 31,
+      "actual": 18.197,
+      "ann_predicted": 17.495
+    },
+    {
+      "sample": 32,
+      "actual": 18.668,
+      "ann_predicted": 19.202
+    },
+    {
+      "sample": 33,
+      "actual": 19.38,
+      "ann_predicted": 19.811
+    },
+    {
+      "sample": 34,
+      "actual": 19.871,
+      "ann_predicted": 16.624
+    },
+    {
+      "sample": 35,
+      "actual": 20.784,
+      "ann_predicted": 21.802
+    },
+    {
+      "sample": 36,
+      "actual": 21.568,
+      "ann_predicted": 21.12
+    },
+    {
+      "sample": 37,
+      "actual": 23.25,
+      "ann_predicted": 22.713
+    },
+    {
+      "sample": 38,
+      "actual": 23.884,
+      "ann_predicted": 24.179
+    },
+    {
+      "sample": 39,
+      "actual": 25.402,
+      "ann_predicted": 27.303
+    },
+    {
+      "sample": 40,
+      "actual": 33.573,
+      "ann_predicted": 34.132
+    }
+  ],
+  "dataset_is_synthetic": true,
+  "comparison_explanation": "Traditional supervised models (Linear Regression, Random Forest) rely on explicit linear hyperplanes or axis-aligned decision tree splits. The Multi-Layer Perceptron (ANN) learns smooth, hierarchical nonlinear feature representations across three ReLU hidden layers via backpropagation and Adam gradient descent, making it well-suited for capturing continuous thermal-humidity-appliance interactions."
+}
