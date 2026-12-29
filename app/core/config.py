@@ -1,18 +1,25 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+IS_VERCEL = os.environ.get("VERCEL") == "1" or bool(os.environ.get("VERCEL_ENV"))
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-DATASETS_DIR = BASE_DIR / "datasets"
-MODELS_DIR = BASE_DIR / "trained_models"
+WRITABLE_ROOT = Path("/tmp/smarthome_ai") if IS_VERCEL else BASE_DIR
+
+DATASETS_DIR = WRITABLE_ROOT / "datasets"
+MODELS_DIR = WRITABLE_ROOT / "trained_models"
 DATASETS_DIR.mkdir(parents=True, exist_ok=True)
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+DEFAULT_DB_PATH = (WRITABLE_ROOT / "smarthome_ai.db").as_posix()
 
 
 class Settings(BaseSettings):
     APP_NAME: str = "SmartHome AI — NERO Platform"
     APP_VERSION: str = "1.0.0"
-    DATABASE_URL: str = f"sqlite:///{(BASE_DIR / 'smarthome_ai.db').as_posix()}"
+    DATABASE_URL: str = f"sqlite:///{DEFAULT_DB_PATH}"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173"
     ELECTRICITY_RATE_PER_KWH: float = 0.16
     RANDOM_SEED: int = 42
@@ -23,6 +30,13 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def effective_database_url(self) -> str:
+        # On Vercel serverless, relative sqlite paths point to read-only /var/task; redirect to /tmp
+        if IS_VERCEL and self.DATABASE_URL.startswith("sqlite:///./"):
+            return f"sqlite:///{DEFAULT_DB_PATH}"
+        return self.DATABASE_URL
 
     @property
     def cors_origins_list(self) -> list[str]:

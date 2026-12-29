@@ -1,6 +1,6 @@
 {
   "model_version": "1.0.0",
-  "trained_at": "2026-12-29T05:56:29.716785+00:00",
+  "trained_at": "2026-12-29T13:58:40.492172+00:00",
   "n_clusters": 3,
   "silhouette_score": 0.2589,
   "inertia": 3596.15,

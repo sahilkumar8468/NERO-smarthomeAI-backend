@@ -47,16 +47,19 @@ class ANNEnergyModel:
             return self.metrics
 
         if ANN_SCALER_PATH.exists() and ANN_METRICS_PATH.exists():
-            if HAS_TF and ANN_KERAS_PATH.exists():
-                self.model = tf.keras.models.load_model(ANN_KERAS_PATH)
-                self.scaler = joblib.load(ANN_SCALER_PATH)
-                self.metrics = json.loads(ANN_METRICS_PATH.read_text(encoding="utf-8"))
-                return self.metrics
-            if ANN_MODEL_PATH.exists():
-                self.model = joblib.load(ANN_MODEL_PATH)
-                self.scaler = joblib.load(ANN_SCALER_PATH)
-                self.metrics = json.loads(ANN_METRICS_PATH.read_text(encoding="utf-8"))
-                return self.metrics
+            try:
+                if HAS_TF and ANN_KERAS_PATH.exists():
+                    self.model = tf.keras.models.load_model(ANN_KERAS_PATH)
+                    self.scaler = joblib.load(ANN_SCALER_PATH)
+                    self.metrics = json.loads(ANN_METRICS_PATH.read_text(encoding="utf-8"))
+                    return self.metrics
+                if ANN_MODEL_PATH.exists():
+                    self.model = joblib.load(ANN_MODEL_PATH)
+                    self.scaler = joblib.load(ANN_SCALER_PATH)
+                    self.metrics = json.loads(ANN_METRICS_PATH.read_text(encoding="utf-8"))
+                    return self.metrics
+            except Exception:
+                pass
 
         return self.train(epochs=60, learning_rate=0.005)
 

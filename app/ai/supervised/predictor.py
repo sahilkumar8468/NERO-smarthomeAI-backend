@@ -34,10 +34,13 @@ class SupervisedEnergyPredictor:
             return self.metrics
 
         if LR_MODEL_PATH.exists() and RF_MODEL_PATH.exists() and SUPERVISED_METRICS_PATH.exists():
-            self.lr_model = joblib.load(LR_MODEL_PATH)
-            self.rf_model = joblib.load(RF_MODEL_PATH)
-            self.metrics = json.loads(SUPERVISED_METRICS_PATH.read_text(encoding="utf-8"))
-            return self.metrics
+            try:
+                self.lr_model = joblib.load(LR_MODEL_PATH)
+                self.rf_model = joblib.load(RF_MODEL_PATH)
+                self.metrics = json.loads(SUPERVISED_METRICS_PATH.read_text(encoding="utf-8"))
+                return self.metrics
+            except Exception:
+                pass
 
         return self.train()
 
