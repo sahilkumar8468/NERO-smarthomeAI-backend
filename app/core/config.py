@@ -33,10 +33,11 @@ class Settings(BaseSettings):
 
     @property
     def effective_database_url(self) -> str:
-        # On Vercel serverless, relative sqlite paths point to read-only /var/task; redirect to /tmp
-        if IS_VERCEL and self.DATABASE_URL.startswith("sqlite:///./"):
+        raw = self.DATABASE_URL.strip().strip('"').strip("'")
+        # On Vercel serverless, /var/task is read-only; redirect any non-/tmp sqlite URL to /tmp
+        if IS_VERCEL and (not raw or (raw.startswith("sqlite:") and "/tmp/" not in raw)):
             return f"sqlite:///{DEFAULT_DB_PATH}"
-        return self.DATABASE_URL
+        return raw
 
     @property
     def cors_origins_list(self) -> list[str]:

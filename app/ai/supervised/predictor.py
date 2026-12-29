@@ -61,13 +61,13 @@ class SupervisedEnergyPredictor:
         lr_pipe.fit(X_train, y_train)
         lr_pred = lr_pipe.predict(X_test)
 
-        # 2. Random Forest Regressor
+        # 2. Random Forest Regressor (n_jobs=1 for serverless /dev/shm compatibility)
         rf = RandomForestRegressor(
             n_estimators=120,
             max_depth=14,
             min_samples_split=4,
             random_state=settings.RANDOM_SEED,
-            n_jobs=-1,
+            n_jobs=1,
         )
         rf.fit(X_train, y_train)
         rf_pred = rf.predict(X_test)

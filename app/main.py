@@ -2,20 +2,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.ai.clustering.kmeans_model import kmeans_analyzer
-from app.ai.dataset_generator import generate_synthetic_dataset
-from app.ai.neural_network.ann_model import ann_energy_model
-from app.ai.supervised.predictor import supervised_predictor
 from app.api.router import api_router
-from app.core.config import settings
+from app.core.config import IS_VERCEL, settings
 from app.core.logging_config import logger
 from app.database.seed import seed_database
 from app.database.session import Base, SessionLocal, engine
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    logger.info("Initializing SmartHome AI database and ML artifacts...")
+def _init_db_once() -> None:
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -23,11 +17,12 @@ async def lifespan(app: FastAPI):
     finally:
         db.close()
 
-    # Ensure reproducible dataset and persistent trained models exist
-    generate_synthetic_dataset()
-    supervised_predictor.ensure_trained()
-    kmeans_analyzer.ensure_trained()
-    ann_energy_model.ensure_trained()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Initializing SmartHome AI database (IS_VERCEL=%s)...", IS_VERCEL)
+    _init_db_once()
+    # AI models initialize lazily on first AI route call for fast serverless cold starts
     logger.info("SmartHome AI backend ready.")
     yield
 
