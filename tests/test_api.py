@@ -174,3 +174,36 @@ def test_nero_assistant_intents(client):
         resp = client.post("/api/nero/chat", json={"message": cmd})
         assert resp.status_code == 200
         assert resp.json()["intent"] == expected_intent
+
+
+def test_new_final_submission_ai_modules(client):
+    # 1. Search (BFS/DFS/UCS/A*)
+    pf = client.post("/api/ai/search/pathfind", json={"start": [0, 0], "goal": [1, 10], "algorithm": "astar"})
+    assert pf.status_code == 200
+    assert pf.json()["selected"]["found"] is True
+    assert len(pf.json()["comparison"]) == 4
+
+    # 2. Genetic Algorithm
+    ga = client.post("/api/ai/genetic/optimize", json={"population_size": 30, "generations": 30, "mutation_rate": 0.15, "max_load_kw": 5.0})
+    assert ga.status_code == 200
+    assert ga.json()["summary"]["optimized_daily_cost_usd"] <= ga.json()["summary"]["baseline_daily_cost_usd"]
+
+    # 3. Classification & Anomaly Detection
+    cm = client.get("/api/ai/classification/metrics")
+    assert cm.status_code == 200
+    assert len(cm.json()["benchmarks"]) == 4
+
+    # 4. Reinforcement Learning (Q-Learning)
+    rl = client.post("/api/ai/rl/train", json={"episodes": 200, "alpha": 0.15, "gamma": 0.92, "epsilon": 0.2})
+    assert rl.status_code == 200
+    assert len(rl.json()["policy_table"]) == 10
+
+    # 5. CSP Backtracking Load Balancer
+    csp = client.post("/api/ai/csp/solve", json={"max_circuit_kw": 3.8, "avoid_ac_oven_overlap": True})
+    assert csp.status_code == 200
+    assert csp.json()["solved"] is True
+
+    # 6. Live Simulation Tick
+    tick = client.post("/api/dashboard/simulate-tick")
+    assert tick.status_code == 200
+    assert "stats" in tick.json()

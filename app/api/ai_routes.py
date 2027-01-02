@@ -1,17 +1,26 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.ai.adversarial.strategy_game import get_initial_game_state, play_strategy_turn
+from app.ai.classification.anomaly_classifier import anomaly_classifier
 from app.ai.clustering.kmeans_model import kmeans_analyzer
+from app.ai.csp.load_balancer import solve_circuit_csp
+from app.ai.evolutionary.genetic_scheduler import optimize_appliance_schedule
 from app.ai.fuzzy.controller import fuzzy_controller
 from app.ai.neural_network.ann_model import ann_energy_model
+from app.ai.rl.q_learning_thermostat import q_thermostat_agent
+from app.ai.search.pathfinder import solve_floorplan_path
 from app.ai.supervised.predictor import supervised_predictor
 from app.database.session import get_db
 from app.models.entities import Room
 from app.schemas.schemas import (
     ANNTrainRequest,
     ClusteringRequest,
+    CspSolveRequest,
     EnergyPredictionRequest,
     FuzzyRequest,
+    GeneticOptimizeRequest,
+    PathfindRequest,
+    QLearningTrainRequest,
     StrategyMoveRequest,
 )
 from app.services.evaluation_service import get_full_model_evaluation
@@ -146,3 +155,98 @@ def play_strategy_game(req: StrategyMoveRequest, db: Session = Depends(get_db)):
 @router.get("/evaluation")
 def get_model_evaluation():
     return get_full_model_evaluation()
+
+
+# ---------- 7. Search Algorithms (BFS, DFS, UCS, A*) ----------
+@router.post("/search/pathfind")
+def run_pathfinding(req: PathfindRequest, db: Session = Depends(get_db)):
+    res = solve_floorplan_path(
+        start=req.start,
+        goal=req.goal,
+        obstacles=req.obstacles,
+        algorithm=req.algorithm,
+    )
+    sel = res["selected"]
+    log_activity(
+        db,
+        f"NERO Pathfinding ({req.algorithm.upper()})",
+        f"Path length={sel['path_length']}, Nodes expanded={sel['nodes_expanded']}, Time={sel['execution_ms']}ms.",
+        "ai",
+        "info",
+        "Search Lab",
+    )
+    return res
+
+
+# ---------- 8. Genetic Algorithm Tariff Optimizer ----------
+@router.post("/genetic/optimize")
+def run_genetic_optimizer(req: GeneticOptimizeRequest, db: Session = Depends(get_db)):
+    res = optimize_appliance_schedule(
+        population_size=req.population_size,
+        generations=req.generations,
+        mutation_rate=req.mutation_rate,
+        max_load_kw=req.max_load_kw,
+    )
+    log_activity(
+        db,
+        f"Genetic Algorithm Schedule Optimized ({req.generations} gens)",
+        f"Daily cost reduced from ${res['summary']['baseline_daily_cost_usd']} to ${res['summary']['optimized_daily_cost_usd']} ({res['summary']['savings_percent']}% savings).",
+        "ai",
+        "success",
+        "Genetic Optimizer",
+    )
+    return res
+
+
+# ---------- 9. Classification & Anomaly Detection ----------
+@router.get("/classification/metrics")
+def get_classification_metrics():
+    return anomaly_classifier.ensure_trained()
+
+
+@router.post("/classification/predict")
+def predict_anomaly_class(req: EnergyPredictionRequest):
+    return anomaly_classifier.predict(req.model_dump())
+
+
+# ---------- 10. Reinforcement Learning (Q-Learning Thermostat) ----------
+@router.get("/rl/status")
+def get_q_learning_status():
+    return q_thermostat_agent.ensure_trained()
+
+
+@router.post("/rl/train")
+def train_q_learning(req: QLearningTrainRequest, db: Session = Depends(get_db)):
+    res = q_thermostat_agent.train(
+        episodes=req.episodes,
+        alpha=req.alpha,
+        gamma=req.gamma,
+        epsilon=req.epsilon,
+    )
+    log_activity(
+        db,
+        f"Q-Learning Thermostat Trained ({req.episodes} episodes)",
+        f"Avg reward improved from {res['summary']['initial_avg_reward']} to {res['summary']['final_avg_reward']}.",
+        "ai",
+        "success",
+        "RL Lab",
+    )
+    return res
+
+
+# ---------- 11. CSP Backtracking Circuit Load Balancer ----------
+@router.post("/csp/solve")
+def solve_csp_balancer(req: CspSolveRequest, db: Session = Depends(get_db)):
+    res = solve_circuit_csp(
+        max_circuit_kw=req.max_circuit_kw,
+        avoid_ac_oven_overlap=req.avoid_ac_oven_overlap,
+    )
+    log_activity(
+        db,
+        f"CSP Circuit Load Balancer ({'Solved' if res['solved'] else 'Unsatisfiable'})",
+        res["message"],
+        "ai",
+        "success" if res["solved"] else "warning",
+        "CSP Solver",
+    )
+    return res

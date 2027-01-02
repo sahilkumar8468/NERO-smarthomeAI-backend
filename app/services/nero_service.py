@@ -4,9 +4,14 @@ from datetime import datetime, timezone
 from typing import Any
 from sqlalchemy.orm import Session
 
+from app.ai.classification.anomaly_classifier import anomaly_classifier
 from app.ai.clustering.kmeans_model import kmeans_analyzer
+from app.ai.csp.load_balancer import solve_circuit_csp
+from app.ai.evolutionary.genetic_scheduler import optimize_appliance_schedule
 from app.ai.fuzzy.controller import fuzzy_controller
 from app.ai.neural_network.ann_model import ann_energy_model
+from app.ai.rl.q_learning_thermostat import q_thermostat_agent
+from app.ai.search.pathfinder import ROOM_WAYPOINTS, solve_floorplan_path
 from app.ai.supervised.predictor import supervised_predictor
 from app.models.entities import ChatMessage, Device, Room
 from app.services.smarthome_service import (
@@ -207,6 +212,90 @@ def process_nero_command(db: Session, message: str) -> dict[str, Any]:
         )
         data = {"centroids": km["centroids"], "silhouette_score": km["silhouette_score"]}
         followups = ["Predict tomorrow's energy consumption.", "Why is my electricity consumption high?"]
+
+    # 8b. Pathfinding intent (BFS / DFS / UCS / A*)
+    elif any(w in lower for w in ("path", "navigate", "route", "a*", "astar", "bfs", "dfs")):
+        target_name = "Kitchen"
+        for name in ROOM_WAYPOINTS:
+            if name.lower() in lower:
+                target_name = name
+                break
+        res = solve_floorplan_path([0, 0], ROOM_WAYPOINTS[target_name], algorithm="astar")
+        sel = res["selected"]
+        intent = "pathfinding_search"
+        nero_state = "success"
+        reply = (
+            f"Using **A* Search** (Manhattan heuristic) from my Charging Dock to **{target_name}**, "
+            f"I found the optimal route of **{sel['path_length']} steps** (cost {sel['path_cost']}) "
+            f"while expanding only **{sel['nodes_expanded']} nodes** in {sel['execution_ms']} ms."
+        )
+        data = {"target": target_name, "selected": sel}
+        followups = ["Optimize my schedule with genetic algorithm.", "Check my home energy anomaly status."]
+
+    # 8c. Genetic Algorithm Schedule Optimizer
+    elif any(w in lower for w in ("genetic", "optimize schedule", "tariff", "schedule optimizer")):
+        ga = optimize_appliance_schedule()
+        s = ga["summary"]
+        intent = "genetic_optimize"
+        nero_state = "success"
+        reply = (
+            f"My **Genetic Algorithm** evolved an optimal 24-hour Time-of-Use schedule across 50 generations:\n"
+            f"• Daily cost dropped from **${s['baseline_daily_cost_usd']}** → **${s['optimized_daily_cost_usd']}** "
+            f"(**{s['savings_percent']}% savings**, ~**${s['monthly_savings_usd']}/month**).\n"
+            f"• Peak load reduced from {s['peak_load_before_kw']} kW to {s['peak_load_after_kw']} kW."
+        )
+        data = s
+        followups = ["Balance my circuit load with CSP.", "What does Q-Learning recommend?"]
+
+    # 8d. Classification & Anomaly Detection
+    elif any(w in lower for w in ("anomaly", "classify", "classification", "overload", "wasteful")):
+        payload = {
+            "room_temperature": summary["stats"]["avg_home_temperature"],
+            "outside_temperature": cfg["outdoor_temperature"],
+            "humidity": summary["stats"]["avg_home_humidity"],
+            "active_appliances": max(1, summary["stats"]["active_appliances"]),
+            "ac_usage_hours": 5.5 if not cfg["energy_saving_mode"] else 3.5,
+            "fan_usage_hours": 7.0,
+            "room_size_sqm": 28.0,
+            "historical_consumption_kwh": max(2.0, summary["stats"]["total_consumption_kwh"]),
+            "hour_of_day": datetime.now().hour,
+        }
+        cls_res = anomaly_classifier.predict(payload)
+        intent = "anomaly_classification"
+        nero_state = "warning" if cls_res["predicted_class"] != "Normal" else "success"
+        reply = (
+            f"My best energy classifier (**{cls_res['best_model']}**) classifies your current home state as "
+            f"**{cls_res['predicted_class']}** "
+            f"(Normal: {cls_res['probabilities']['Normal']}%, Wasteful: {cls_res['probabilities']['Wasteful']}%, "
+            f"Overload: {cls_res['probabilities']['Overload']}%)."
+        )
+        data = cls_res
+        followups = ["Optimize my schedule with genetic algorithm.", "Enable energy-saving mode."]
+
+    # 8e. Q-Learning Thermostat Recommendation
+    elif any(w in lower for w in ("q-learning", "q learning", "reinforcement", "rl policy")):
+        ql = q_thermostat_agent.ensure_trained()
+        avg_t = summary["stats"]["avg_home_temperature"]
+        closest = min(ql["policy_table"], key=lambda r: abs(r["temperature_c"] - avg_t))
+        intent = "q_learning_policy"
+        nero_state = "speaking"
+        reply = (
+            f"My **Q-Learning Eco-Thermostat Agent** (trained over {ql['parameters']['episodes']} episodes, "
+            f"reward improved by +{ql['summary']['improvement']}) recommends at ~{closest['temperature_c']}°C:\n"
+            f"• **Off-Peak Tariff:** {closest['off_peak_action']} (Q={closest['off_peak_q']})\n"
+            f"• **Peak Tariff:** {closest['peak_action']} (Q={closest['peak_q']})"
+        )
+        data = closest
+        followups = ["Balance my circuit load with CSP.", "Explain your latest temperature decision."]
+
+    # 8f. CSP Circuit Load Balancer
+    elif any(w in lower for w in ("csp", "circuit", "breaker", "load balance", "constraint")):
+        csp = solve_circuit_csp(max_circuit_kw=3.8, avoid_ac_oven_overlap=True)
+        intent = "csp_load_balancer"
+        nero_state = "success" if csp["solved"] else "warning"
+        reply = f"**CSP Backtracking Load Balancer:** {csp['message']}"
+        data = csp["stats"]
+        followups = ["Optimize my schedule with genetic algorithm.", "Find shortest path to kitchen."]
 
     # 9. Current home energy consumption / status
     elif any(w in lower for w in ("current", "energy consumption", "status", "how much", "usage", "bill", "hello", "hi", "nero")):

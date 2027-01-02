@@ -16,6 +16,11 @@ SUGGESTED_COMMANDS = [
     "Predict tomorrow's energy consumption.",
     "Explain your latest temperature decision.",
     "Show me high-energy usage patterns.",
+    "Find shortest path to kitchen.",
+    "Optimize my schedule with genetic algorithm.",
+    "Check my home energy anomaly status.",
+    "What does Q-Learning recommend?",
+    "Balance my circuit load with CSP.",
 ]
 
 

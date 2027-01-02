@@ -181,3 +181,30 @@ class NeroChatResponse(BaseModel):
     data: dict[str, Any] = {}
     suggested_followups: list[str] = []
     timestamp: datetime
+
+
+# ---------- New Final Submission AI Modules Schemas ----------
+class PathfindRequest(BaseModel):
+    start: list[int] = Field(default=[0, 0], min_length=2, max_length=2)
+    goal: list[int] = Field(default=[1, 10], min_length=2, max_length=2)
+    obstacles: Optional[list[list[int]]] = None
+    algorithm: str = Field(default="astar", pattern="^(bfs|dfs|ucs|astar)$")
+
+
+class GeneticOptimizeRequest(BaseModel):
+    population_size: int = Field(default=40, ge=12, le=120)
+    generations: int = Field(default=50, ge=10, le=150)
+    mutation_rate: float = Field(default=0.15, ge=0.01, le=0.6)
+    max_load_kw: float = Field(default=5.0, ge=2.5, le=10.0)
+
+
+class QLearningTrainRequest(BaseModel):
+    episodes: int = Field(default=400, ge=100, le=1500)
+    alpha: float = Field(default=0.15, ge=0.02, le=0.8)
+    gamma: float = Field(default=0.92, ge=0.5, le=0.99)
+    epsilon: float = Field(default=0.2, ge=0.05, le=0.8)
+
+
+class CspSolveRequest(BaseModel):
+    max_circuit_kw: float = Field(default=3.8, ge=1.5, le=8.0)
+    avoid_ac_oven_overlap: bool = True
